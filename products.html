@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - NISPREEM</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">NISPREEM</a>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html" class="active">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search products...">
+                        <button id="searchBtn">🔍</button>
+                    </div>
+                    <a href="cart.html" class="cart-icon">
+                        <span>🛒</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="login.html" class="login-btn">Login</a>
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Page Content -->
+    <div class="products-page">
+        <div class="container">
+            <div class="products-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <h3>Filters</h3>
+                    
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <h4>Category</h4>
+                        <label><input type="checkbox" name="category" value="Men"> Men</label>
+                        <label><input type="checkbox" name="category" value="Women"> Women</label>
+                    </div>
+
+                    <!-- Sub-category Filter -->
+                    <div class="filter-group">
+                        <h4>Type</h4>
+                        <label><input type="checkbox" name="subcategory" value="Shirt"> Shirt</label>
+                        <label><input type="checkbox" name="subcategory" value="T-Shirt"> T-Shirt</label>
+                        <label><input type="checkbox" name="subcategory" value="Jeans"> Jeans</label>
+                        <label><input type="checkbox" name="subcategory" value="Shoes"> Shoes</label>
+                        <label><input type="checkbox" name="subcategory" value="Watch"> Watch</label>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <label><input type="checkbox" name="price" value="0-1000"> Under ₹1,000</label>
+                        <label><input type="checkbox" name="price" value="1000-3000"> ₹1,000 - ₹3,000</label>
+                        <label><input type="checkbox" name="price" value="3000-5000"> ₹3,000 - ₹5,000</label>
+                        <label><input type="checkbox" name="price" value="5000-10000"> ₹5,000 - ₹10,000</label>
+                        <label><input type="checkbox" name="price" value="10000+"> Above ₹10,000</label>
+                    </div>
+
+                    <!-- Size Filter -->
+                    <div class="filter-group">
+                        <h4>Size</h4>
+                        <div class="size-options">
+                            <label><input type="checkbox" name="size" value="S"> S</label>
+                            <label><input type="checkbox" name="size" value="M"> M</label>
+                            <label><input type="checkbox" name="size" value="L"> L</label>
+                            <label><input type="checkbox" name="size" value="XL"> XL</label>
+                        </div>
+                    </div>
+
+                    <!-- Color Filter -->
+                    <div class="filter-group">
+                        <h4>Color</h4>
+                        <div class="color-options">
+                            <label><input type="checkbox" name="color" value="Black"> Black</label>
+                            <label><input type="checkbox" name="color" value="White"> White</label>
+                            <label><input type="checkbox" name="color" value="Blue"> Blue</label>
+                            <label><input type="checkbox" name="color" value="Red"> Red</label>
+                            <label><input type="checkbox" name="color" value="Green"> Green</label>
+                        </div>
+                    </div>
+
+                    <button class="btn-secondary" id="clearFilters">Clear All</button>
+                </aside>
+
+                <!-- Products Grid -->
+                <main class="products-main">
+                    <div class="products-header">
+                        <h2 id="productsTitle">All Products</h2>
+                        <div class="sort-options">
+                            <label>Sort by:</label>
+                            <select id="sortSelect">
+                                <option value="default">Default</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="popularity">Popularity</option>
+                                <option value="newest">New Arrivals</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be dynamically loaded -->
+                    </div>
+                    <div id="noProducts" class="no-products" style="display: none;">
+                        <p>No products found matching your criteria.</p>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NISPREEM</h3>
+                    <p>Your one-stop destination for the latest fashion trends.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="products.html">Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 NISPREEM INNOVATIONS (OPC) PRIVATE LIMITED. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
