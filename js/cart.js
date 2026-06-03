@@ -48,7 +48,11 @@ function renderCart() {
             </div>
         `;
     }).join('');
-    
+
+    if (typeof refreshScrollAnimations === 'function') {
+        refreshScrollAnimations(cartItemsContainer);
+    }
+
     updateCartSummary();
 }
 

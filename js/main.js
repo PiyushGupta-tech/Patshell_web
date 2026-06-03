@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', function() {
     updateCartCount();
     initMobileMenu();
     initSearch();
+    initHeaderScroll();
+    initScrollAnimations();
     initHomePage();
     initAuthentication();
     initContactForm();
@@ -57,7 +59,7 @@ function addToCart(productId, size = null, color = null, quantity = 1) {
     }
 
     saveCart(cart);
-    updateCartCount();
+    updateCartCount(true);
     showNotification('Product added to cart!');
 }
 
@@ -112,12 +114,19 @@ function getCartTotal() {
 }
 
 // Update cart count in header
-function updateCartCount() {
+function updateCartCount(animate) {
     const cart = getCart();
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     const cartCountElements = document.querySelectorAll('#cartCount');
     cartCountElements.forEach(el => {
-        if (el) el.textContent = count;
+        if (!el) return;
+        const prev = parseInt(el.textContent, 10) || 0;
+        el.textContent = count;
+        if (animate && count > prev) {
+            el.classList.remove('bump');
+            void el.offsetWidth;
+            el.classList.add('bump');
+        }
     });
 }
 
@@ -203,6 +212,7 @@ function initHomePage() {
     if (featuredGrid) {
         const featured = getFeaturedProducts();
         featuredGrid.innerHTML = featured.map(p => renderProductCard(p)).join('');
+        refreshScrollAnimations(featuredGrid);
     }
 
     // Load new arrivals
@@ -210,6 +220,7 @@ function initHomePage() {
     if (newArrivalsGrid) {
         const newArrivals = getNewArrivals();
         newArrivalsGrid.innerHTML = newArrivals.map(p => renderProductCard(p)).join('');
+        refreshScrollAnimations(newArrivalsGrid);
     }
 
     // Load best sellers
@@ -217,7 +228,76 @@ function initHomePage() {
     if (bestSellersGrid) {
         const bestSellers = getBestSellers();
         bestSellersGrid.innerHTML = bestSellers.map(p => renderProductCard(p)).join('');
+        refreshScrollAnimations(bestSellersGrid);
     }
+}
+
+// ===================================
+// SCROLL ANIMATIONS & HEADER
+// ===================================
+
+let scrollRevealObserver = null;
+
+const SCROLL_REVEAL_SELECTORS = [
+    '.section-title',
+    '.category-card',
+    '.product-card',
+    '.contact-item',
+    '.cart-item',
+    '.auth-container',
+    '.footer-section',
+    '.filters-sidebar',
+    '.checkout-form-section',
+    '.order-summary-section',
+    '.cart-summary',
+    '.contact-form-section',
+    '.about-section',
+    '.product-details-content',
+    '.product-description'
+].join(',');
+
+function initHeaderScroll() {
+    const header = document.querySelector('.header');
+    if (!header) return;
+
+    const onScroll = () => {
+        header.classList.toggle('header-scrolled', window.scrollY > 12);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+function initScrollAnimations() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    scrollRevealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                scrollRevealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -32px 0px'
+    });
+
+    refreshScrollAnimations(document);
+}
+
+function refreshScrollAnimations(root) {
+    if (!scrollRevealObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const container = root || document;
+    if (!container.querySelectorAll) return;
+
+    container.querySelectorAll(SCROLL_REVEAL_SELECTORS).forEach((el) => {
+        if (!el.classList.contains('reveal')) {
+            el.classList.add('reveal');
+        }
+        scrollRevealObserver.observe(el);
+    });
 }
 
 // ===================================

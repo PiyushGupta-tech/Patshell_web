@@ -543,6 +543,9 @@ function initProductsPage() {
         } else {
             noProductsMsg.style.display = 'none';
             productsGrid.innerHTML = products.map(p => renderProductCard(p)).join('');
+            if (typeof refreshScrollAnimations === 'function') {
+                refreshScrollAnimations(productsGrid);
+            }
         }
     }
 
@@ -635,6 +638,10 @@ function initProductDetailsPage() {
 
     renderProductDetails(product);
     renderProductDescription(product);
+
+    if (typeof refreshScrollAnimations === 'function') {
+        refreshScrollAnimations(document);
+    }
 }
 
 // Render product details

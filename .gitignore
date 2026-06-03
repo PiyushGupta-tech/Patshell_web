@@ -30,3 +30,9 @@ node_modules/
 # Temporary files
 *.tmp
 *.temp
+
+# SSL challenge (server-only)
+.well-known/
+
+# Legacy server config
+nispreem-nginx.conf
